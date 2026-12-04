@@ -20,6 +20,8 @@ virtualenv, taking PySide6, NumPy, pandas and h5py from their PyPI wheels.
 
 ## Maintaining
 
-Each RAWDATA_Viewer release attaches a ready-made `raw-mri-data-explorer.rb`
-with the new version and checksum. Replace `Formula/raw-mri-data-explorer.rb`
-with it and push; the **Test formula** workflow installs and tests it on macOS.
+Publishing a RAWDATA_Viewer release updates `Formula/raw-mri-data-explorer.rb` automatically: its
+[Update package managers](https://github.com/farivarlab/RAWDATA_Viewer/actions/workflows/update-packages.yml)
+workflow pushes the release's rendered file here, and the **Test formula** workflow
+then installs the new version to check it. To update by hand, replace the file
+with the one attached to the release and push.
