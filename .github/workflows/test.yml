@@ -17,6 +17,21 @@ jobs:
         run: |
           brew tap-new --no-git local/check
           cp Formula/*.rb "$(brew --repository local/check)/Formula/"
-          brew install --formula local/check/raw-mri-data-explorer
-          brew test local/check/raw-mri-data-explorer
-          brew audit --formula local/check/raw-mri-data-explorer || true
+          # Every formula in the tap, so a renamed formula (see
+          # formula_renames.json) needs no change here.
+          for file in Formula/*.rb; do
+            name="$(basename "$file" .rb)"
+            brew install --formula "local/check/$name"
+            brew test "local/check/$name"
+            brew audit --formula "local/check/$name" || true
+          done
+      - name: Check formula renames
+        run: |
+          if [ -f formula_renames.json ]; then
+            python3 -c 'import json, pathlib
+          renames = json.loads(pathlib.Path("formula_renames.json").read_text())
+          for old, new in renames.items():
+              assert not pathlib.Path(f"Formula/{old}.rb").exists(), f"{old}.rb must be removed once renamed"
+              assert pathlib.Path(f"Formula/{new}.rb").exists(), f"rename target {new}.rb is missing"
+          print(renames)'
+          fi
