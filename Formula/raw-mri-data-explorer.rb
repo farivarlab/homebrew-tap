@@ -1,8 +1,8 @@
 class RawMriDataExplorer < Formula
   desc "Native Qt desktop explorer for Siemens MRI Twix raw data"
   homepage "https://github.com/farivarlab/RAWDATA_Viewer"
-  url "https://github.com/farivarlab/RAWDATA_Viewer/releases/download/v0.2.0/raw_mri_data_explorer-0.2.0.tar.gz"
-  sha256 "843901d48d48be34ab832bbb0d2f2e5bfb70576c068887b01d168fabf006782b"
+  url "https://github.com/farivarlab/RAWDATA_Viewer/releases/download/v0.3.0/raw_mri_data_explorer-0.3.0.tar.gz"
+  sha256 "41f3ed7bf19f8e71145c1af697bb05132776532833122eb3b516b644c2369df9"
   license "MIT"
 
   depends_on "python@3.12"
