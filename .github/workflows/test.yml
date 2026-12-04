@@ -1,0 +1,22 @@
+name: Test formula
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install and test from this checkout
+        run: |
+          brew tap-new --no-git local/check
+          cp Formula/*.rb "$(brew --repository local/check)/Formula/"
+          brew install --formula local/check/raw-mri-data-explorer
+          brew test local/check/raw-mri-data-explorer
+          brew audit --formula local/check/raw-mri-data-explorer || true
